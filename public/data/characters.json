@@ -3775,8 +3775,8 @@
       "updatedAt": "2026-10-25T08:12:38.058Z"
     },
     {
-      "id": "nani",
-      "name": "Nani",
+      "id": "nani_primel",
+      "name": "Nani Primel",
       "title": "Tabaxi, Blumenzüchterin",
       "placeOfOrigin": "",
       "coordinates": null,
@@ -3793,7 +3793,7 @@
       "movementHistory": [],
       "currentLocation": null,
       "createdAt": "2026-10-18T04:43:04.010Z",
-      "updatedAt": "2026-10-18T16:11:29.325Z"
+      "updatedAt": "2026-12-06T15:21:10.620Z"
     },
     {
       "id": "mowgli_leng",
@@ -4616,5 +4616,5 @@
       "updatedAt": "2026-10-28T07:45:04.454Z"
     }
   ],
-  "lastUpdated": "2026-11-08T14:21:09.196Z"
+  "lastUpdated": "2026-12-06T15:21:10.625Z"
 }
