@@ -33,8 +33,10 @@ class CharacterPanel {
             this.initPanel();
         }
 
+        // listed alphabetically (German order: ä with a, case ignored, "Nr. 2" before "Nr. 10"); a search ranks its own
         document.addEventListener('charactersLoaded', (e) => {
-            this.characters = e.detail.characters;
+            const byName = new Intl.Collator('de', { sensitivity: 'base', numeric: true });
+            this.characters = [...e.detail.characters].sort((a, b) => byName.compare(a.name || '', b.name || ''));
             this.populateCharacterGrid();
         });
     }

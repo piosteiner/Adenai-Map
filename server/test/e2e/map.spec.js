@@ -99,3 +99,21 @@ test('the pictures on the map (Atlantis, ships, the Gleissende Zitadelle …) ar
     });
     expect(Object.values(counts).every((n) => n === 1), JSON.stringify(counts)).toBe(true);
 });
+
+test('the character list (paths) is alphabetical; a search ranks its own, an empty one is alphabetical again', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const names = () => page.locator('#character-grid .character-info').evaluateAll((els) => els.map((e) => e.dataset.characterName));
+    await expect.poll(async () => (await names()).length).toBeGreaterThan(10);
+    const byName = new Intl.Collator('de', { sensitivity: 'base', numeric: true });
+    const listed = await names();
+    expect(listed).toEqual([...listed].sort(byName.compare));
+    // the data itself is not in that order — the list sorts it
+    const data = await page.evaluate(() => window.characterSystem.getCharacters().map((c) => c.name));
+    expect(data).not.toEqual([...data].sort(byName.compare));
+
+    // (the panel may be folded: the field set as typing would)
+    const search = (q) => page.evaluate((v) => { const f = document.getElementById('character-search'); f.value = v; f.dispatchEvent(new Event('input', { bubbles: true })); }, q);
+    await search('a');
+    await search('');
+    expect(await names()).toEqual(listed);
+});
