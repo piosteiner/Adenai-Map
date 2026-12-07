@@ -18,9 +18,42 @@ Object.assign(process.env, {
     ADENAI_SESSIONS_DIR: path.join(dir, 'sessions'),
     // the minutes in a copy (2026-11-20): a test may set the minutes password, never on the real ones
     PROTOCOL_DATA_DIR: path.join(dir, 'protocols'),
-    // the pictures and names are the Grimoire's (lib/grimoire-images.js): a test instance never writes there
-    GRIMOIRE_KEY: '',
+    // the pictures and names are the Grimoire's (lib/grimoire-images.js): a test instance never reaches the real one —
+    // a stand-in below answers instead (only what "From the Grimoire" needs; the rest 503, as without a key)
+    GRIMOIRE_URL: 'http://127.0.0.1:3092',
+    GRIMOIRE_KEY: 'e2e-grimoire-key',
 });
+
+// The stand-in Grimoire: two pictures Adenai can take (one in no campaign, one open from another campaign), their
+// files, the take-over (PUT … answered with Adenai's record) — what it was sent is at GET /e2e/received
+const received = [];
+const size = (id, k, w) => ({ file: `${id}-${k}.png`, url: `https://grimoire.piogino.ch/api/media/files/${id}-${k}.png`, width: w, height: w });
+const picture = (id, title, extra) => ({ id, title, caption: '', credits: 'Uploaded via the OBS controller', open: false, category: 'general', tags: [],
+    mime: 'image/webp', fileSize: 1234, createdAt: '2026-12-01T10:00:00Z', updatedAt: '2026-12-01T10:00:00Z',
+    sizes: { thumbnail: size(id, 'thumb', 150), small: size(id, 'small', 300), large: size(id, 'large', 1200) }, inCampaigns: [], ...extra });
+const AVAILABLE = [picture('gx1', 'Tavern brawl'), picture('gx2', 'Moonlit lake', { open: true, credits: 'Own drawing', inCampaigns: ['other'] })];
+let png = null;
+require('sharp')({ create: { width: 300, height: 300, channels: 3, background: '#2a6' } }).png().toBuffer().then((b) => { png = b; });
+require('http').createServer((req, res) => {
+    let body = '';
+    req.on('data', (d) => { body += d; });
+    req.on('end', () => {
+        const json = (status, data) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(data)); };
+        if (req.url === '/e2e/received') return json(200, received);
+        if (req.headers.authorization !== 'Bearer e2e-grimoire-key') return json(401, { error: 'A project key is needed' });
+        if (req.method === 'GET' && req.url === '/api/projects/adenai/images/available') return json(200, { project: 'adenai', images: AVAILABLE });
+        if (req.method === 'GET' && /^\/api\/media\/files\/gx\d-[a-z]+\.png$/.test(req.url) && png) { res.writeHead(200, { 'Content-Type': 'image/png' }); return res.end(png); }
+        const m = /^\/api\/projects\/adenai\/images\/(gx\d)$/.exec(req.url);
+        const pic = m && AVAILABLE.find((p) => p.id === m[1]);
+        if (req.method === 'PUT' && pic) {
+            const patch = JSON.parse(body || '{}');
+            received.push({ id: pic.id, ...patch });
+            const { inCampaigns, ...g } = pic;
+            return json(200, { image: { ...g, use: { project: 'adenai', ref: patch.ref, title: patch.title ?? g.title, caption: patch.caption ?? '', category: patch.category, tags: patch.tags || [], createdAt: '2026-12-07T10:00:00Z', updatedAt: '2026-12-07T10:00:00Z' } } });
+        }
+        return json(503, { error: 'Not in the stand-in' });
+    });
+}).listen(3092, '127.0.0.1');
 fs.mkdirSync(process.env.PROTOCOL_DATA_DIR, { recursive: true });
 for (const f of ['protocols.json', 'protocol-settings.json', 'protocol-comments.json', 'protocols-deleted.json']) {
     const from = path.join(__dirname, '..', '..', 'data', f);

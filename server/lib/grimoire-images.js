@@ -53,4 +53,13 @@ function mirrorEntry(g) {
     };
 }
 
-module.exports = { list, update, remove, upload, mirrorEntry, BASE };
+// what Adenai can take into its set (the CMS: Media → From the Grimoire): the Grimoire's pictures in no campaign yet
+// (added there, or uploaded by the OBS controller) and the open ones — not those of another campaign
+const available = async () => (await call('GET', '/available')).images;
+// one file of such a picture, with Adenai's key (the Grimoire lets a campaign's key see the pictures in no campaign)
+async function file(name) {
+    if (!process.env.GRIMOIRE_KEY) throw Object.assign(new Error('The Grimoire key is not set on the server (GRIMOIRE_KEY)'), { status: 503 });
+    return fetch(`${BASE}/api/media/files/${encodeURIComponent(name)}`, { headers: { Authorization: `Bearer ${process.env.GRIMOIRE_KEY}` }, signal: AbortSignal.timeout(15000) });
+}
+
+module.exports = { list, update, remove, upload, mirrorEntry, available, file, BASE };

@@ -260,6 +260,62 @@ router.post('/upload', requireAuth, upload.array('images', 10), async (req, res)
   }
 });
 
+// ---------- From the Grimoire: a picture already in its library (added there, or uploaded by the OBS controller)
+// taken into Adenai's set, without uploading it again (2026-12-07). GM only, as all of the CMS.
+//   GET  /api/media/grimoire/available    what can be taken: in no campaign yet, or open ones
+//   GET  /api/media/grimoire/file/:file   their files, passed on with Adenai's key (the browser has none)
+//   POST /api/media/grimoire/:id          { category, title?, caption?, tags? } → into Adenai's set and the copy here
+const FILE = /^[A-Za-z0-9_-]+\.(webp|jpe?g|png|gif)$/;
+router.get('/grimoire/available', requireAuth, async (req, res) => {
+  try {
+    const images = (await grimoire.available()).map((g) => {
+      const thumb = g.sizes?.small || g.sizes?.thumbnail || g.sizes?.medium;
+      const large = g.sizes?.large || g.sizes?.original || g.sizes?.medium;
+      return {
+        id: g.id, title: g.title || '', caption: g.caption || '', credits: g.credits || '', open: !!g.open,
+        category: g.category || '', tags: g.tags || [], inCampaigns: g.inCampaigns || [], createdAt: g.createdAt,
+        thumbUrl: thumb?.file ? `/api/media/grimoire/file/${thumb.file}` : null,
+        largeUrl: large?.file ? `/api/media/grimoire/file/${large.file}` : null,
+      };
+    });
+    res.json({ success: true, images });
+  } catch (error) {
+    res.status(error.status === 503 ? 503 : 502).json({ success: false, error: `The Grimoire: ${error.message}` });
+  }
+});
+
+router.get('/grimoire/file/:file', requireAuth, async (req, res) => {
+  try {
+    if (!FILE.test(req.params.file)) return res.status(404).end();
+    const up = await grimoire.file(req.params.file);
+    if (!up.ok) return res.status(up.status === 404 ? 404 : up.status === 401 ? 403 : 502).end();
+    res.set('Content-Type', up.headers.get('content-type') || 'image/webp');
+    res.set('Cache-Control', 'private, max-age=3600');
+    res.send(Buffer.from(await up.arrayBuffer()));
+  } catch (error) {
+    res.status(error.status === 503 ? 503 : 502).end();
+  }
+});
+
+router.post('/grimoire/:id', requireAuth, async (req, res) => {
+  try {
+    const id = String(req.params.id);
+    const { category = 'general', title, caption, tags } = req.body || {};
+    if (!/^[a-z][a-z0-9-]{0,40}$/.test(category)) return res.status(400).json({ success: false, error: 'Unknown category' });
+    if (!/^[\w-]{1,80}$/.test(id)) return res.status(400).json({ success: false, error: 'Unknown picture' });
+    const use = { ref: `${category}-${id}`, category };
+    if (title !== undefined) use.title = String(title).trim();
+    if (caption !== undefined) use.caption = String(caption).trim();
+    if (tags !== undefined) use.tags = normalizeTags(tags);
+    const entry = grimoire.mirrorEntry(await grimoire.update(id, use));
+    await updateMediaLibrary((library) => { library.images[entry.id] = entry; return entry; }, `Add media ${entry.id} from the Grimoire`);
+    res.json({ success: true, media: entry });
+  } catch (error) {
+    const status = error.status === 404 || error.status === 409 || error.status === 503 ? error.status : 502;
+    res.status(status).json({ success: false, error: error.message });
+  }
+});
+
 // GET /api/media/categories - Get available categories
 router.get('/categories', async (req, res) => {
   try {

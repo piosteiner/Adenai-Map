@@ -40,7 +40,8 @@ function combinedMessage(messages) {
 
 function withFileCache(octokit, log = console, options = {}) {
     const { deferred = [], journalDir = null, quietMs = QUIET_MS, maxWaitMs = MAX_WAIT_MS, readOnly = false } = options;
-    // readOnly (a test instance): every write refused, nothing committed
+    // readOnly (a test instance): nothing reaches GitHub — a write is refused, except to a deferred file, which changes
+    // in memory (and its journal) only and is never committed
     const refuse = (p) => { throw Object.assign(new Error(`read-only: ${p.path || 'GitHub'} is not written`), { status: 503 }); };
     const events = new EventEmitter();
     events.setMaxListeners(0);
@@ -228,8 +229,8 @@ function withFileCache(octokit, log = console, options = {}) {
     }
 
     repos.createOrUpdateFileContents = async (params) => {
-        if (readOnly) refuse(params);
         if (isDeferred(params) && params.sha) return deferWrite(params);
+        if (readOnly) refuse(params);
         try {
             const res = await serialPut(params);
             files.set(keyOf(params), {

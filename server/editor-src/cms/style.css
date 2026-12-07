@@ -537,3 +537,13 @@ body.locked .tabs, body.locked .user, body.locked .topbar .btn { display: none; 
 .name-result-part { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .name-results.with-meaning .name-result-part { display: flex; width: 100%; }
 .name-meaning { color: var(--muted); flex-basis: 100%; }
+
+/* Media: "From the Grimoire…" (views/media.js fromGrimoire) */
+.grimoire-scroll { overflow-y: auto; min-height: 0; }
+.grimoire-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.grimoire-card { display: grid; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.grimoire-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; background: var(--line); }
+.grimoire-card-title { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.grimoire-card-meta { font-size: 11px; color: var(--muted); }
+.grimoire-card[aria-selected="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-2); }
+.field.inline { display: flex; align-items: center; gap: 6px; margin: 0; }

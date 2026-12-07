@@ -145,3 +145,16 @@ test('content already on GitHub (committed just before a stop that left the jour
     assert.deepEqual(cache.pending(), []);
     assert.deepEqual(fs.readdirSync(dir), []);
 });
+
+test('read-only (a test instance): nothing reaches GitHub — a deferred file changes in memory only, the rest is refused', async () => {
+    const gh = fakeGitHub({ [LIB]: b64({ images: {} }), [CHARS]: b64({ characters: [] }) });
+    const dir = tmpDir();
+    const cache = withFileCache(gh.octokit, quiet, { deferred: [LIB, REVIEWS], journalDir: dir, readOnly: true });
+    await edit(gh.octokit.rest.repos, LIB, (d) => { d.images.x = {}; }, 'x');
+    assert.ok(fromB64((await gh.octokit.rest.repos.getContent({ owner: OWNER, repo: REPO, path: LIB })).data.content).images.x);
+    await assert.rejects(edit(gh.octokit.rest.repos, CHARS, (d) => { d.characters.push({}); }, 'y'), { status: 503 });
+    await cache.flush();
+    assert.equal(gh.state.commits.length, 0);
+    assert.equal(gh.state.contentWrites, 0);
+    assert.ok(!fromB64(gh.state.files[LIB]).images.x); // GitHub's copy untouched
+});
