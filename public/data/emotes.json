@@ -6,7 +6,7 @@
       "name": "piogino",
       "setId": "01K1BPC2WFZB8QA3T04MPBTSS9",
       "setName": "set1",
-      "count": 411
+      "count": 412
     }
   ],
   "custom": [],
@@ -2855,6 +2855,13 @@
       "animated": true,
       "from": "piogino"
     },
+    "nod": {
+      "url": "https://adenai-admin.piogino.ch/api/emotes/img/01J03JAFW00003K02JFQ574FND.webp",
+      "w": 33,
+      "h": 32,
+      "animated": true,
+      "from": "piogino"
+    },
     "D": {
       "url": "https://adenai-admin.piogino.ch/api/emotes/img/01GM78BAGR0001WBT5AMQY9YG3.webp",
       "w": 32,
@@ -2896,5 +2903,5 @@
       "original": ":P"
     }
   },
-  "lastUpdated": "2026-12-09T19:21:24.451Z"
+  "lastUpdated": "2026-12-09T19:22:06.442Z"
 }
