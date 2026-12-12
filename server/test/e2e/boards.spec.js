@@ -197,6 +197,10 @@ test('the Boards view: an NPC timeline from a session\'s "Where everyone was" an
     // every card inside it now, sessions in the party's row (in-game dates: 5663)
     expect(tl.data.from).toBeLessThanOrEqual(5663.6);
     expect(tl.data.to).toBeGreaterThan(5663.6);
+    // the axis fits the campaign's months (not whole years around it)
+    expect(tl.data.from).toBeGreaterThanOrEqual(5663);
+    expect(tl.data.to).toBeLessThanOrEqual(5664);
+    console.log('timeline', JSON.stringify({ from: tl.data.from, to: tl.data.to, w: tl.width, h: tl.height, lanes: tl.data.lanes.length, laneHeights: tl.data.laneHeights }));
     await page.getByRole('button', { name: 'Show everything' }).click();
     await page.waitForTimeout(500);
     await page.screenshot({ path: shot(testInfo, 'board-timeline-light.png') });
