@@ -547,3 +547,41 @@ body.locked .tabs, body.locked .user, body.locked .topbar .btn { display: none; 
 .grimoire-card-meta { font-size: 11px; color: var(--muted); }
 .grimoire-card[aria-selected="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-2); }
 .field.inline { display: flex; align-items: center; gap: 6px; margin: 0; }
+
+/* ---------- boards (views/boards.js; the canvas: admin-interface/v2/vendor/piogino-board) ---------- */
+.boards-view { height: 100%; overflow: auto; }
+.boards-page { max-width: 860px; margin: 0 auto; padding: 20px 16px 40px; display: grid; gap: 12px; align-content: start; }
+.boards-howto { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; }
+.boards-howto summary { cursor: pointer; font-weight: 600; }
+.boards-howto ol { margin: 8px 0 2px; padding-left: 20px; display: grid; gap: 4px; }
+.boards-new { display: flex; gap: 8px; }
+.boards-new input { flex: 1; }
+.boards-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.boards-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-top: 1px solid var(--line); }
+.boards-item:first-child { border-top: 0; }
+.boards-icon { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 5px; background: var(--accent-2); color: var(--accent); flex: none; }
+.boards-text { display: grid; min-width: 0; flex: 1; }
+.boards-text .muted { font-size: 12px; }
+.boards-name { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.boards-rename { max-width: 420px; }
+.boards-actions { display: flex; gap: 2px; flex: none; }
+.board-page { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.board-bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--panel); border-bottom: 1px solid var(--line); flex: none; }
+.board-bar input.board-title { width: auto; flex: 0 1 380px; min-width: 120px; font-weight: 650; font-size: 15px; border-color: transparent; background: transparent; }
+.board-bar input.board-title:hover, .board-bar input.board-title:focus { border-color: var(--line-2); background: var(--panel); }
+.board-status { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.board-status.warn { color: var(--warn); }
+.board-full { padding: 0 8px; }
+.board-stage { position: relative; flex: 1; min-height: 0; }
+.board-stage:fullscreen { width: 100vw; height: 100vh; }
+/* the board in the CMS's colours (two classes: after the board's own stylesheet, loaded later) */
+.board-stage .pb-root.pb-root {
+    --pb-bg: var(--bg); --pb-fg: var(--text); --pb-muted: var(--muted); --pb-panel: var(--panel); --pb-card: var(--panel);
+    --pb-border: var(--line-2); --pb-hover: var(--accent-2); --pb-accent: var(--accent); --pb-accent-fg: var(--accent-ink);
+    font-family: var(--sans);
+}
+@media (max-width: 760px) {
+    .boards-item { flex-wrap: wrap; }
+    .boards-actions { width: 100%; justify-content: flex-end; }
+    .board-bar { flex-wrap: wrap; }
+}

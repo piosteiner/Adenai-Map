@@ -21,6 +21,7 @@ import { emotesView } from './views/emotes';
 import { qualityView } from './views/quality';
 import { namesView } from './views/names';
 import { minutesCharactersView } from './views/minutes-characters';
+import { boardsView } from './views/boards';
 
 // md-editor.js finds link targets through the classic CMS's modules: give it the same interface
 window.adminCharacters = { getCharacters: () => store.characters };
@@ -45,12 +46,13 @@ const AREAS = [
     { id: 'minutes-characters', label: 'From the minutes', icon: '👥', count: () => '' },
     { id: 'protocols', label: 'Protocols', icon: '📜', count: () => '' },
     { id: 'proposals', label: 'Proposals', icon: '⏳', count: () => (store.pending?.length ? store.pending.length : '') },
+    { id: 'boards', label: 'Boards', icon: '▦', count: () => '' },
     { id: 'media', label: 'Media', icon: '🖼', count: () => Object.keys(store.media || {}).length },
     { id: 'emotes', label: 'Emotes', icon: '☺', count: () => Object.keys(store.emotes?.emotes || {}).length },
     { id: 'history', label: 'History', icon: '🕘', count: () => '' },
     { id: 'quality', label: 'Quality', icon: '✓', count: () => '' },
 ];
-const VIEWS = { overview: overviewView, locations: locationsView, characters: charactersView, glossary: glossaryView, names: namesView, 'minutes-characters': minutesCharactersView, protocols: protocolsView, proposals: proposalsView, media: mediaView, emotes: emotesView, history: historyView, quality: qualityView };
+const VIEWS = { overview: overviewView, locations: locationsView, characters: charactersView, glossary: glossaryView, names: namesView, 'minutes-characters': minutesCharactersView, protocols: protocolsView, proposals: proposalsView, media: mediaView, emotes: emotesView, history: historyView, quality: qualityView, boards: boardsView };
 
 // Before leaving an entry: a view that saves by itself saves what is waiting (autosaver, form.js); true when nothing
 // is left unsaved — otherwise the guards below ask whether to discard (a save that failed, a new entry not created).

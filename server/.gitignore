@@ -138,6 +138,8 @@ data/emote-cache/
 data/pending-entries*.json
 # Data-file changes waiting to be committed to GitHub (lib/github-cache.js)
 data/github-pending/
+# The GM's boards (routes/boards.js, lib/board-store.js): private, this server only (backed up by scripts/backup.sh)
+data/boards*.json
 # The Quality page's "OK" marks (routes/quality.js)
 data/quality-ok.json
 # candidate lists read from the minutes (they quote them)

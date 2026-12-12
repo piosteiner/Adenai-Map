@@ -208,6 +208,51 @@ adenai-admin/
 - `POST /api/journey` - Add journey entries
 - `GET /api/changelog` - View change history
 
+## Boards (GM only, 2026-12-12)
+
+Endless canvases (a Miro-like whiteboard) in the CMS — "▦ Boards" (`#/boards`): characters, places, sessions and
+glossary terms as cards with their links, plus notes, shapes, pictures, lines, frames and timelines. Made for "a
+timeline of the NPCs that shows what they were doing while the group goes on their adventures": add a session,
+"Add related…" → **Where everyone was** (each character's journey stop at that in-game date), add more sessions, then a
+timeline (key L) → **from cards**: one row per character (`lane` = the character's name) and one for the party's
+sessions (`Party`), every card placed by its in-game date. A character's **Journey** adds its stops as a chain.
+
+- **The canvas** is the shared package `/var/www/piogino-shared/board` (React Flow; one ES module with its own React).
+  Vendored copy: `admin-interface/v2/vendor/piogino-board/piogino-board.{js,css,d.ts}` — loaded only when a board is
+  opened (`import()` from `editor-src/cms/views/boards.js`), not part of `app.js`.
+- **Content**: `editor-src/cms/board-adapter.js` — reads what the CMS has loaded (characters, locations, glossary) and
+  the minutes (`/api/protocols`). Refs: `character/<id>`, `stop/<character id>/<movement id>`, `place/<name>`,
+  `session/<id>`, `term/<id>`. In-game dates "5663-08-20" become years (5663 + 7/12 + 19/365). A stop lasts until the
+  next stop; a session without in-game dates is placed between its neighbours that have them (marked "≈ … (not
+  recorded)"). The board only reads: lines drawn on it change nothing in the data.
+- **Storage**: `data/boards.json` (one file, written through a queue + atomic rename, mode 600; `lib/board-store.js`),
+  deleted boards kept aside in `data/boards-deleted.json` (last 30). Git-ignored, never on GitHub; both are in the
+  nightly encrypted off-site backup (`scripts/backup.sh`, restored by `scripts/restore-backup.sh`). Every saved doc is
+  checked with `checkDoc` (element kinds, finite positions, picture/link addresses http(s) or the CMS's own paths,
+  lines between existing elements, ≤ 3,000 elements).
+- **API** (`routes/boards.js`, behind the GM login like all of `/api`): `GET/POST /api/boards`,
+  `GET/PUT/DELETE /api/boards/:id`, `POST /api/boards/:id` (the page's last save by `sendBeacon`),
+  `POST /api/boards/:id/copy`. A doc is saved with the `version` it was based on — stale → 409 `changed_elsewhere`.
+- **Live**: WebSocket `/api/boards/live?board=<id>` (`lib/board-live.js`, an unchanged copy of
+  `piogino-shared/board/server/board-live.js`). Only a GM session (express-session run on the upgrade request) and only
+  from `https://adenai-admin.piogino.ch` (a test instance adds its own address with `ADENAI_CMS_ORIGIN`). The server
+  saves the board while people are connected (the page then doesn't save over HTTP; HTTP saving is the fallback when
+  the socket never connects); `flushAll()` on shutdown. nginx (`/etc/nginx/sites-available/adenai-admin`) already
+  passes WebSocket upgrades for every path.
+- **Tests**: `test/e2e/boards.spec.js` (API, live sockets, the view with an NPC timeline in light and dark; the test
+  instance keeps its boards in its own temp folder). `BOARD_SHOTS=<folder> npx playwright test test/e2e/boards.spec.js`
+  keeps the screenshots.
+
+**Updating the board** from piogino-shared (never edit the copies here):
+
+```bash
+cd /var/www/piogino-shared/board && npm run build
+cp dist/piogino-board.{js,css,d.ts} /var/www/adenai-map/server/admin-interface/v2/vendor/piogino-board/
+cp server/board-live.js /var/www/adenai-map/server/lib/board-live.js   # keep the copies equal
+# bump BOARD_VERSION in editor-src/cms/views/boards.js (cache-busting), then:
+cd /var/www/adenai-map/server/editor-src && npm run build:cms && pm2 restart adenai-cms
+```
+
 ## Configuration System
 
 The centralized configuration system (`admin-public/js/core/config.js`) provides:

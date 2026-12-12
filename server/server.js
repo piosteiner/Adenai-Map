@@ -153,6 +153,8 @@ app.use('/api/data', require('./routes/data')); // the map's data files from the
 app.use('/api/pending', require('./routes/pending')); // entries proposed by the players, confirmed in the CMS
 app.use('/api/quality', require('./routes/quality')); // the Quality page's "OK" marks
 app.use('/api/media-tag-groups', require('./routes/tag-groups').router); // the tags to click beside an image's tags
+const boards = require('./routes/boards'); // the GM's boards (endless canvases), kept here only, live at /api/boards/live
+app.use('/api/boards', boards.router);
 
 // Activity routes (uncomment when you have the activity routes file)
 // app.use('/api/activity', requireAuth, activityRoutes);
@@ -207,11 +209,13 @@ if (process.env.NODE_ENV !== 'test' && !process.env.ADENAI_READ_ONLY) require('.
 // Writing the session minutes together: WebSocket at /api/protocols/live (lib/protocol-live.js)
 const protocolLive = require('./lib/protocol-live');
 protocolLive.attach(httpServer, sessionMiddleware);
-// pm2 restarts with SIGINT: write the open live documents first, and commit the files waiting for GitHub (what doesn't
+// Editing a board together: WebSocket at /api/boards/live?board=<id> (routes/boards.js, lib/board-live.js)
+boards.attachLive(httpServer, sessionMiddleware);
+// pm2 restarts with SIGINT: write the open live documents (minutes, boards) first, and commit the files waiting for GitHub (what doesn't
 // make it in time stays in data/github-pending and is committed after the start)
 for (const sig of ['SIGINT', 'SIGTERM']) {
   process.once(sig, async () => {
     const giveUp = new Promise((r) => setTimeout(r, 6000));
-    try { await Promise.race([Promise.all([protocolLive.flushAll(), github.cache.flush().catch(() => {})]), giveUp]); } finally { process.exit(0); }
+    try { await Promise.race([Promise.all([protocolLive.flushAll(), boards.live.flushAll().catch(() => {}), github.cache.flush().catch(() => {})]), giveUp]); } finally { process.exit(0); }
   });
 }

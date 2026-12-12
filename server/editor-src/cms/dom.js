@@ -44,7 +44,7 @@ export function toast(message, kind = 'ok', ms = 3500) {
 }
 
 // Promise<boolean>; a small modal instead of window.confirm (which looks foreign and blocks the page)
-export function confirmDialog(text, { ok = 'OK', danger = false } = {}) {
+export function confirmDialog(text, { ok = 'OK', cancel = 'Cancel', danger = false } = {}) {
     return new Promise((resolve) => {
         const close = (v) => { overlay.remove(); document.removeEventListener('keydown', key, true); resolve(v); };
         const key = (e) => { if (e.key === 'Escape') { e.preventDefault(); close(false); } };
@@ -52,7 +52,7 @@ export function confirmDialog(text, { ok = 'OK', danger = false } = {}) {
         const overlay = h('div.overlay', { on: { mousedown: (e) => { if (e.target === overlay) close(false); } } },
             h('div.dialog.small', { role: 'alertdialog', 'aria-modal': 'true' },
                 h('p', { text }),
-                h('div.dialog-actions', {}, h('button.btn', { type: 'button', on: { click: () => close(false) } }, 'Cancel'), okBtn)));
+                h('div.dialog-actions', {}, h('button.btn', { type: 'button', on: { click: () => close(false) } }, cancel), okBtn)));
         document.body.append(overlay);
         document.addEventListener('keydown', key, true);
         okBtn.focus();

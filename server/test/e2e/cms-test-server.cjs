@@ -18,6 +18,9 @@ Object.assign(process.env, {
     ADENAI_SESSIONS_DIR: path.join(dir, 'sessions'),
     // the minutes in a copy (2026-11-20): a test may set the minutes password, never on the real ones
     PROTOCOL_DATA_DIR: path.join(dir, 'protocols'),
+    // the boards (lib/board-store.js) in a folder of their own; the live socket accepts this instance's own address
+    ADENAI_BOARDS_DIR: path.join(dir, 'boards'),
+    ADENAI_CMS_ORIGIN: 'http://localhost:3091',
     // the pictures and names are the Grimoire's (lib/grimoire-images.js): a test instance never reaches the real one —
     // a stand-in below answers instead (only what "From the Grimoire" needs; the rest 503, as without a key)
     GRIMOIRE_URL: 'http://127.0.0.1:3092',

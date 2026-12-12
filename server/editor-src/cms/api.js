@@ -11,6 +11,7 @@ export async function api(path, { method = 'GET', body, form } = {}) {
     if (!res.ok || data?.success === false) {
         const err = new Error(data?.error || data?.message || `Server answered ${res.status}`);
         err.status = res.status;
+        err.data = data; // the whole answer (a 409's current version)
         throw err;
     }
     return data;
