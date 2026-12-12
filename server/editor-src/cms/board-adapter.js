@@ -318,6 +318,7 @@ export async function createAdenaiAdapter() {
 
     return {
         searchPlaceholder: 'Search characters, places, sessions, glossary…',
+        addLabel: 'Add characters, places, sessions…',
         async search(q) {
             if (!q.trim()) return [];
             return window.AdenaiSearch.rank(all(), q, docOf, { limit: 30 }).map((r) => r.item);

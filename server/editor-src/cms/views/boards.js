@@ -11,7 +11,7 @@ import { api } from '../api';
 import { createAdenaiAdapter } from '../board-adapter';
 
 // the vendored board: bump with every new copy from piogino-shared (server/README.md → Boards)
-const BOARD_VERSION = '2026-12-12';
+const BOARD_VERSION = '2026-12-12b';
 let boardModule = null;
 function loadBoard() {
     if (!boardModule) {
