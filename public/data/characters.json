@@ -2654,8 +2654,8 @@
       "description": "[[Abu]]s Vertrauter, der in vielen Gestalten auftritt – etwa als Ratte – und für die [[VsuzH]] auskundschaftet, ablenkt und klaut (z. B. sechs [[Glüebli]] in [[Toftgard]]). Francis II. starb in Sitzung 7, ein Vertrauter bleibt aber nie lange weg.",
       "images": [
         "https://grimoire.piogino.ch/api/media/files/wysa0lsj56o7-small.webp",
-        "https://grimoire.piogino.ch/api/media/files/77mv6clryyy3-small.webp",
         "https://grimoire.piogino.ch/api/media/files/zc1y5punkyvt-small.webp",
+        "https://grimoire.piogino.ch/api/media/files/77mv6clryyy3-small.webp",
         "https://grimoire.piogino.ch/api/media/files/jvytipitglfu-small.webp",
         "https://grimoire.piogino.ch/api/media/files/racggerybjcc-small.webp"
       ],
@@ -2668,7 +2668,7 @@
       "movementHistory": [],
       "currentLocation": null,
       "createdAt": "2026-10-18T04:41:29.986Z",
-      "updatedAt": "2026-12-17T18:30:46.899Z"
+      "updatedAt": "2026-12-17T18:30:53.219Z"
     },
     {
       "id": "g_nther_meier",
@@ -4631,5 +4631,5 @@
       "updatedAt": "2026-10-28T07:45:04.454Z"
     }
   ],
-  "lastUpdated": "2026-12-17T18:30:46.899Z"
+  "lastUpdated": "2026-12-17T18:30:53.219Z"
 }
