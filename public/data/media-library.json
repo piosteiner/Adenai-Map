@@ -37501,7 +37501,145 @@
       },
       "fileSize": 80096,
       "mimeType": "image/jpeg"
+    },
+    "general-racggerybjcc": {
+      "id": "general-racggerybjcc",
+      "grimoireId": "racggerybjcc",
+      "category": "general",
+      "title": "Snow Sphinx",
+      "caption": "",
+      "credits": "https://ch.pinterest.com/pin/505388389434694171/",
+      "open": false,
+      "tags": [],
+      "uploadDate": "2026-12-13T20:45:30.202Z",
+      "lastModified": "2026-12-17T18:30:09.694Z",
+      "sizes": {
+        "thumbnail": {
+          "filename": "racggerybjcc-thumb.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/racggerybjcc-thumb.webp",
+          "width": 150,
+          "height": 75
+        },
+        "small": {
+          "filename": "racggerybjcc-small.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/racggerybjcc-small.webp",
+          "width": 300,
+          "height": 150
+        },
+        "medium": {
+          "filename": "racggerybjcc-medium.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/racggerybjcc-medium.webp",
+          "width": 500,
+          "height": 250
+        },
+        "large": {
+          "filename": "racggerybjcc-large.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/racggerybjcc-large.webp",
+          "width": 500,
+          "height": 250
+        },
+        "original": {
+          "filename": "racggerybjcc-large.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/racggerybjcc-large.webp",
+          "width": 500,
+          "height": 250
+        }
+      },
+      "fileSize": 17507,
+      "mimeType": "image/jpeg"
+    },
+    "general-dkoartva8kv4": {
+      "id": "general-dkoartva8kv4",
+      "grimoireId": "dkoartva8kv4",
+      "category": "general",
+      "title": "tortle gardener",
+      "caption": "",
+      "credits": "https://ch.pinterest.com/pin/605100899974487386/ — Source: https://i.pinimg.com/736x/24/22/2b/24222b1f5fa6b6a145cfaca7b27145e3.jpg",
+      "open": false,
+      "tags": [],
+      "uploadDate": "2026-12-17T18:12:24.643Z",
+      "lastModified": "2026-12-17T18:30:16.286Z",
+      "sizes": {
+        "thumbnail": {
+          "filename": "dkoartva8kv4-thumb.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/dkoartva8kv4-thumb.webp",
+          "width": 100,
+          "height": 150
+        },
+        "small": {
+          "filename": "dkoartva8kv4-small.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/dkoartva8kv4-small.webp",
+          "width": 200,
+          "height": 300
+        },
+        "medium": {
+          "filename": "dkoartva8kv4-medium.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/dkoartva8kv4-medium.webp",
+          "width": 400,
+          "height": 600
+        },
+        "large": {
+          "filename": "dkoartva8kv4-large.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/dkoartva8kv4-large.webp",
+          "width": 736,
+          "height": 1104
+        },
+        "original": {
+          "filename": "dkoartva8kv4-large.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/dkoartva8kv4-large.webp",
+          "width": 736,
+          "height": 1104
+        }
+      },
+      "fileSize": 155471,
+      "mimeType": "image/jpeg"
+    },
+    "general-jvytipitglfu": {
+      "id": "general-jvytipitglfu",
+      "grimoireId": "jvytipitglfu",
+      "category": "general",
+      "title": "Francis 4",
+      "caption": "",
+      "credits": "https://ch.pinterest.com/pin/1101059809002447109/",
+      "open": false,
+      "tags": [],
+      "uploadDate": "2026-12-13T20:39:56.659Z",
+      "lastModified": "2026-12-17T18:30:22.843Z",
+      "sizes": {
+        "thumbnail": {
+          "filename": "jvytipitglfu-thumb.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/jvytipitglfu-thumb.webp",
+          "width": 150,
+          "height": 104
+        },
+        "small": {
+          "filename": "jvytipitglfu-small.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/jvytipitglfu-small.webp",
+          "width": 300,
+          "height": 209
+        },
+        "medium": {
+          "filename": "jvytipitglfu-medium.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/jvytipitglfu-medium.webp",
+          "width": 600,
+          "height": 417
+        },
+        "large": {
+          "filename": "jvytipitglfu-large.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/jvytipitglfu-large.webp",
+          "width": 736,
+          "height": 512
+        },
+        "original": {
+          "filename": "jvytipitglfu-large.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/jvytipitglfu-large.webp",
+          "width": 736,
+          "height": 512
+        }
+      },
+      "fileSize": 40517,
+      "mimeType": "image/jpeg"
     }
   },
-  "lastUpdated": "2026-12-06T16:14:10.495Z"
+  "lastUpdated": "2026-12-17T18:30:22.868Z"
 }

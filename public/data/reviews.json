@@ -2,6 +2,45 @@
   "version": "1.0",
   "reviews": [
     {
+      "commitSha": "95f7b024b473413038c20dd5f7ab1f61e32d8c11",
+      "action": "update",
+      "type": "character",
+      "itemName": "Francis",
+      "user": "gm",
+      "timestamp": "2026-12-17T18:30:55.235Z",
+      "status": "approved",
+      "reviewedBy": "gm",
+      "reviewedAt": "2026-12-17T18:30:55.235Z",
+      "reviewNotes": "Auto-approved (GM/Admin)",
+      "commitMessage": "Update character: francis (by gm) - Updated character details"
+    },
+    {
+      "commitSha": "f35db94501e0ac22986e6bea5d4811a99a47f7c0",
+      "action": "update",
+      "type": "character",
+      "itemName": "Francis",
+      "user": "gm",
+      "timestamp": "2026-12-17T18:30:48.675Z",
+      "status": "approved",
+      "reviewedBy": "gm",
+      "reviewedAt": "2026-12-17T18:30:48.675Z",
+      "reviewNotes": "Auto-approved (GM/Admin)",
+      "commitMessage": "Update character: francis (by gm) - Updated character details"
+    },
+    {
+      "commitSha": "8ada7c94d60d4cd30e2f4f0a173494e3f93e9f56",
+      "action": "update",
+      "type": "character",
+      "itemName": "Francis",
+      "user": "gm",
+      "timestamp": "2026-12-17T18:30:44.992Z",
+      "status": "approved",
+      "reviewedBy": "gm",
+      "reviewedAt": "2026-12-17T18:30:44.992Z",
+      "reviewNotes": "Auto-approved (GM/Admin)",
+      "commitMessage": "Update character: francis (by gm) - Updated character details"
+    },
+    {
       "commitSha": "002e622d4c41675e18f6f2141dcae410351f9f36",
       "action": "update",
       "type": "character",
@@ -13,32 +52,6 @@
       "reviewedAt": "2026-12-06T15:21:12.243Z",
       "reviewNotes": "Auto-approved (GM/Admin)",
       "commitMessage": "Update character: nani (by gm) - updated name"
-    },
-    {
-      "commitSha": "7f364c7d47dcd1a24c85d3f5f49c3e924d019a9d",
-      "action": "update",
-      "type": "character",
-      "itemName": "Lady Rivea",
-      "user": "gm",
-      "timestamp": "2026-11-08T14:21:10.366Z",
-      "status": "approved",
-      "reviewedBy": "gm",
-      "reviewedAt": "2026-11-08T14:21:10.366Z",
-      "reviewNotes": "Auto-approved (GM/Admin)",
-      "commitMessage": "Update character: lady_rivea (by gm) - added image"
-    },
-    {
-      "commitSha": "1af085363fc7483c6871aa6e0c4995b5b7d1da03",
-      "action": "update",
-      "type": "character",
-      "itemName": "Lady Rivea",
-      "user": "gm",
-      "timestamp": "2026-11-08T14:21:05.587Z",
-      "status": "approved",
-      "reviewedBy": "gm",
-      "reviewedAt": "2026-11-08T14:21:05.587Z",
-      "reviewNotes": "Auto-approved (GM/Admin)",
-      "commitMessage": "Update character: lady_rivea (by gm) - removed image"
     },
     {
       "commitSha": "36620ccaa03755d9d389266236e9c54a967734c6",
@@ -67,5 +80,5 @@
       "commitMessage": "Create location: test (by Nici) - Initial location creation"
     }
   ],
-  "lastUpdated": "2026-12-06T15:21:12.243Z"
+  "lastUpdated": "2026-12-17T18:30:55.235Z"
 }
