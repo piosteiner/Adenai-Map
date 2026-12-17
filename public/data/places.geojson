@@ -1320,6 +1320,28 @@
           1077
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Nivalis",
+        "description": "",
+        "contentUrl": null,
+        "type": "island",
+        "region": "",
+        "visited": false,
+        "images": [
+          "https://grimoire.piogino.ch/api/media/files/dkoartva8kv4-small.webp"
+        ],
+        "image": "https://grimoire.piogino.ch/api/media/files/dkoartva8kv4-small.webp"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          700,
+          762
+        ]
+      }
     }
   ],
   "lastUpdated": "2026-10-29T08:28:29.133Z"
