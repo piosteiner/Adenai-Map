@@ -2655,7 +2655,8 @@
       "images": [
         "https://grimoire.piogino.ch/api/media/files/wysa0lsj56o7-small.webp",
         "https://grimoire.piogino.ch/api/media/files/77mv6clryyy3-small.webp",
-        "https://grimoire.piogino.ch/api/media/files/zc1y5punkyvt-small.webp"
+        "https://grimoire.piogino.ch/api/media/files/zc1y5punkyvt-small.webp",
+        "https://grimoire.piogino.ch/api/media/files/jvytipitglfu-small.webp"
       ],
       "image": "https://grimoire.piogino.ch/api/media/files/wysa0lsj56o7-small.webp",
       "status": "alive",
@@ -2666,7 +2667,7 @@
       "movementHistory": [],
       "currentLocation": null,
       "createdAt": "2026-10-18T04:41:29.986Z",
-      "updatedAt": "2026-10-18T19:55:01.575Z"
+      "updatedAt": "2026-12-17T18:30:42.321Z"
     },
     {
       "id": "g_nther_meier",
@@ -4629,5 +4630,5 @@
       "updatedAt": "2026-10-28T07:45:04.454Z"
     }
   ],
-  "lastUpdated": "2026-12-06T15:22:28.692Z"
+  "lastUpdated": "2026-12-17T18:30:42.321Z"
 }
