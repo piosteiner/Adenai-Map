@@ -4702,10 +4702,10 @@
       "id": "damna",
       "name": "Damna",
       "title": "",
-      "placeOfOrigin": "Nivalis",
+      "placeOfOrigin": "Tua Danar",
       "coordinates": [
-        700,
-        762
+        357,
+        563
       ],
       "description": "",
       "images": [
@@ -4718,19 +4718,19 @@
       "firstMet": "",
       "notes": "",
       "movementHistory": [],
-      "createdAt": "2026-12-19T22:02:26.523Z",
-      "updatedAt": "2026-12-19T22:02:26.523Z",
       "currentLocation": {
-        "location": "Nivalis",
+        "location": "Tua Danar",
         "date": "5663-06-03",
         "dateStart": "5663-06-03",
         "dateEnd": null,
         "coordinates": [
-          700,
-          762
+          357,
+          563
         ],
-        "notes": "Initial location based on place of origin"
-      }
+        "notes": "Location set based on place of origin"
+      },
+      "createdAt": "2026-12-19T22:02:26.523Z",
+      "updatedAt": "2026-12-19T22:02:54.026Z"
     },
     {
       "id": "jorek",
@@ -4767,5 +4767,5 @@
       }
     }
   ],
-  "lastUpdated": "2026-12-19T22:02:39.576Z"
+  "lastUpdated": "2026-12-19T22:02:54.027Z"
 }
