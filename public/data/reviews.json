@@ -2,6 +2,32 @@
   "version": "1.0",
   "reviews": [
     {
+      "commitSha": "421a87e090aef22387db0e07ec8d7c25ca8d350a",
+      "action": "update",
+      "type": "character",
+      "itemName": "Flöckchen",
+      "user": "gm",
+      "timestamp": "2026-12-19T21:54:13.967Z",
+      "status": "approved",
+      "reviewedBy": "gm",
+      "reviewedAt": "2026-12-19T21:54:13.967Z",
+      "reviewNotes": "Auto-approved (GM/Admin)",
+      "commitMessage": "Update character: fl_ckchen (by gm) - added image"
+    },
+    {
+      "commitSha": "13fd1ff4dc3a2e55f856e79e7a109f8096306ef9",
+      "action": "update",
+      "type": "character",
+      "itemName": "Flöckchen",
+      "user": "gm",
+      "timestamp": "2026-12-19T21:54:10.928Z",
+      "status": "approved",
+      "reviewedBy": "gm",
+      "reviewedAt": "2026-12-19T21:54:10.928Z",
+      "reviewNotes": "Auto-approved (GM/Admin)",
+      "commitMessage": "Update character: fl_ckchen (by gm) - removed image"
+    },
+    {
       "commitSha": "566bb6ea5bdef1626906489f9c39d964c3862cfd",
       "action": "create",
       "type": "character",
@@ -93,5 +119,5 @@
       "commitMessage": "Create location: test (by Nici) - Initial location creation"
     }
   ],
-  "lastUpdated": "2026-12-19T21:49:54.935Z"
+  "lastUpdated": "2026-12-19T21:54:13.968Z"
 }
