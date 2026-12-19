@@ -4663,7 +4663,41 @@
         ],
         "notes": "Initial location based on place of origin"
       }
+    },
+    {
+      "id": "fl_ckchen",
+      "name": "Flöckchen",
+      "title": "Waise",
+      "placeOfOrigin": "Nivalis",
+      "coordinates": [
+        700,
+        762
+      ],
+      "description": "",
+      "images": [
+        "https://grimoire.piogino.ch/api/media/files/8uu9dll0q7vd-small.webp"
+      ],
+      "image": "https://grimoire.piogino.ch/api/media/files/8uu9dll0q7vd-small.webp",
+      "status": "alive",
+      "faction": "",
+      "relationship": "neutral",
+      "firstMet": "",
+      "notes": "",
+      "movementHistory": [],
+      "createdAt": "2026-12-19T21:53:14.603Z",
+      "updatedAt": "2026-12-19T21:53:14.603Z",
+      "currentLocation": {
+        "location": "Nivalis",
+        "date": "5663-06-03",
+        "dateStart": "5663-06-03",
+        "dateEnd": null,
+        "coordinates": [
+          700,
+          762
+        ],
+        "notes": "Initial location based on place of origin"
+      }
     }
   ],
-  "lastUpdated": "2026-12-19T21:49:53.270Z"
+  "lastUpdated": "2026-12-19T21:53:14.603Z"
 }
