@@ -19,7 +19,7 @@ test('a picture in no campaign is in Media without a click, with its title and t
     await expect(page.getByLabel('Tags', { exact: true })).toHaveValue('inn');
 
     const sent = await (await request.get(`${GRIMOIRE}/e2e/received`)).json();
-    expect(sent.filter((x) => x.id === 'gx1')).toEqual([{ id: 'gx1', ref: 'general-gx1', category: 'general', title: 'Tavern brawl', caption: '', tags: ['inn'] }]);
+    expect(sent.filter((x) => x.id === 'gx1')).toEqual([{ id: 'gx1', ref: 'general-gx1', category: 'general', caption: '', tags: ['inn'] }]);
     expect(sent.some((x) => x.id === 'gx2')).toBe(false); // open, but another campaign's
     expect((await library(request))['general-gx1']).toMatchObject({ grimoireId: 'gx1', credits: 'Uploaded via the OBS controller', open: false });
 });
@@ -33,4 +33,15 @@ test('a picture added in the Grimoire while the CMS is open shows when the windo
     await page.waitForTimeout(11000); // asked at most every 10 s
     await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
     await expect(page.locator('.media-card[data-id="general-gx3"]')).toContainText('Poinsettia');
+});
+
+test('a picture renamed in the Grimoire (or the OBS controller) has the new name in Media', async ({ page, request }) => {
+    test.setTimeout(45000);
+    await loginGm(page);
+    const [id, m] = Object.entries(await library(request)).find(([, x]) => x.grimoireId && !x.grimoireId.startsWith('gx'));
+    await request.post(`${GRIMOIRE}/e2e/rename`, { data: { id: m.grimoireId, title: 'Barnabaix the Elder' } });
+    await new Promise((r) => setTimeout(r, 11000)); // asked at most every 10 s
+    await page.goto(`${CMS}/v2/#/media`);
+    await expect(page.locator('.media-card').first()).toBeVisible();
+    expect((await library(request))[id]).toMatchObject({ title: 'Barnabaix the Elder', caption: m.caption, tags: m.tags });
 });

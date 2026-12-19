@@ -324,8 +324,8 @@ router.get('/:id', requireAuth, async (req, res) => {
   }
 });
 
-// Update media metadata: in the Grimoire (title, caption, category, tags: Adenai's own; credits and the mark: the
-// picture's, for every campaign), then the copy here
+// Update media metadata: in the Grimoire (caption, category, tags: Adenai's own; the title, credits and the mark: the
+// picture's, for every place — the OBS controller shows the new name too), then the copy here
 router.put('/:id', requireAuth, async (req, res) => {
   try {
     const { id } = req.params;
@@ -374,14 +374,14 @@ async function grimoireIdOf(id) {
 }
 
 // The Grimoire's pictures in no campaign yet (added there, or uploaded by the OBS controller) become Adenai's by
-// themselves (2026-12-19) — with their title, caption and tags. Only those: never a picture another campaign has, so
-// one taken out of Adenai's set while another campaign keeps it does not come back.
+// themselves (2026-12-19) — with their caption and tags (the name is the picture's own, the same
+// everywhere). Only those: never a picture another campaign has, so one taken out of Adenai's set while another campaign keeps it does not come back.
 async function takeLoosePictures() {
   let taken = 0;
   for (const g of (await grimoire.available()).filter((x) => !x.inCampaigns?.length)) {
     const category = CATEGORIES.includes(g.category) ? g.category : 'general';
     try {
-      await grimoire.update(g.id, { ref: `${category}-${g.id}`, category, title: g.title || '', caption: g.caption || '', tags: normalizeTags(g.tags || []) });
+      await grimoire.update(g.id, { ref: `${category}-${g.id}`, category, caption: g.caption || '', tags: normalizeTags(g.tags || []) });
       taken += 1;
     } catch (err) { console.error(`media: ${g.id} not taken from the Grimoire:`, err.message); }
   }

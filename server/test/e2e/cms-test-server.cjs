@@ -29,7 +29,7 @@ Object.assign(process.env, {
 
 // The stand-in Grimoire: Adenai's set (from this checkout's media list), one picture in no campaign and one open from
 // another campaign, their files, the take-over (PUT: into Adenai's set) — what it was sent: GET /e2e/received;
-// another picture added there: POST /e2e/add { id, title }
+// another picture added there: POST /e2e/add { id, title }; one renamed there: POST /e2e/rename { id, title }
 const received = [];
 const size = (id, k, w) => ({ file: `${id}-${k}.png`, url: `http://localhost:3092/api/media/files/${id}-${k}.png`, width: w, height: w });
 const picture = (id, title, extra) => ({ id, title, caption: '', credits: 'Uploaded via the OBS controller', open: false, category: 'general', tags: [],
@@ -37,7 +37,7 @@ const picture = (id, title, extra) => ({ id, title, caption: '', credits: 'Uploa
     sizes: { thumbnail: size(id, 'thumb', 150), small: size(id, 'small', 300), large: size(id, 'large', 1200) }, inCampaigns: [], ...extra });
 let available = [picture('gx1', 'Tavern brawl', { tags: ['Inn'] }), picture('gx2', 'Moonlit lake', { open: true, credits: 'Own drawing', inCampaigns: ['other'] })];
 const adenaiSet = Object.values(JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', 'public', 'data', 'media-library.json'), 'utf8')).images).map((m) => ({
-    id: m.grimoireId, title: '', caption: '', credits: m.credits, open: m.open, category: m.category, tags: [], mime: m.mimeType, fileSize: m.fileSize,
+    id: m.grimoireId, title: m.title, caption: '', credits: m.credits, open: m.open, category: m.category, tags: [], mime: m.mimeType, fileSize: m.fileSize,
     createdAt: m.uploadDate, updatedAt: m.lastModified,
     sizes: Object.fromEntries(Object.entries(m.sizes).map(([k, z]) => [k, { file: z.filename, url: z.url, width: z.width, height: z.height }])),
     use: { project: 'adenai', ref: m.id, title: m.title, caption: m.caption, category: m.category, tags: m.tags, updatedAt: m.lastModified },
@@ -50,6 +50,7 @@ require('http').createServer((req, res) => {
     req.on('end', () => {
         const json = (status, data) => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(data)); };
         if (req.url === '/e2e/received') return json(200, received);
+        if (req.url === '/e2e/rename') { const a = JSON.parse(body); const g = adenaiSet.find((x) => x.id === a.id); g.title = a.title; g.updatedAt = new Date().toISOString(); return json(200, {}); }
         if (req.url === '/e2e/add') { const a = JSON.parse(body); available.push(picture(a.id, a.title)); return json(201, {}); }
         if (req.method === 'GET' && /^\/api\/media\/files\/gx\d-[a-z]+\.png$/.test(req.url) && png) { res.writeHead(200, { 'Content-Type': 'image/png' }); return res.end(png); }
         if (req.headers.authorization !== 'Bearer e2e-grimoire-key') return json(401, { error: 'A project key is needed' });

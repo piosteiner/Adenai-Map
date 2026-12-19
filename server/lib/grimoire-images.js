@@ -1,7 +1,8 @@
 // The pictures live in the Grimoire's image library (grimoire.piogino.ch, src/images.js there) since 2026-11-20 —
 // one library for every campaign, the way the names are one list. Adenai keeps its own record of each picture there
-// (its media id as ref, its title, caption, category and tags); the credits and the "visible to everyone" mark belong
-// to the picture. This is the CMS's client for it, with Adenai's project key (GRIMOIRE_URL, GRIMOIRE_KEY in .env).
+// (its media id as ref, its caption, category and tags); the name (title), the credits and the "visible to everyone"
+// mark belong to the picture, the same in every place. This is the CMS's client for it, with Adenai's project key
+// (GRIMOIRE_URL, GRIMOIRE_KEY in .env).
 // public/data/media-library.json stays as Adenai's copy of its set, in the shape the map and the CMS read
 // (routes/media.js keeps it in step: mirrorEntry).
 const BASE = (process.env.GRIMOIRE_URL || 'http://127.0.0.1:3005').replace(/\/+$/, '');
@@ -40,7 +41,7 @@ function mirrorEntry(g) {
         id: u.ref,
         grimoireId: g.id,
         category: u.category || g.category || 'general',
-        title: u.title || g.title || '', // without a title of Adenai's: the picture's own in the Grimoire
+        title: g.title || '', // the picture's one name: the same in the Grimoire and the OBS controller
         caption: u.caption || '',
         credits: g.credits,
         open: g.open,
