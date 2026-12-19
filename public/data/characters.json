@@ -4629,7 +4629,41 @@
       "currentLocation": null,
       "createdAt": "2026-10-27T20:31:36.242Z",
       "updatedAt": "2026-10-28T07:45:04.454Z"
+    },
+    {
+      "id": "shalva",
+      "name": "Shalva",
+      "title": "Jägerin",
+      "placeOfOrigin": "Nivalis",
+      "coordinates": [
+        700,
+        762
+      ],
+      "description": "",
+      "images": [
+        "https://grimoire.piogino.ch/api/media/files/rgfevjer6y0a-small.webp"
+      ],
+      "image": "https://grimoire.piogino.ch/api/media/files/rgfevjer6y0a-small.webp",
+      "status": "alive",
+      "faction": "",
+      "relationship": "neutral",
+      "firstMet": "",
+      "notes": "",
+      "movementHistory": [],
+      "createdAt": "2026-12-19T21:49:53.270Z",
+      "updatedAt": "2026-12-19T21:49:53.270Z",
+      "currentLocation": {
+        "location": "Nivalis",
+        "date": "5663-06-03",
+        "dateStart": "5663-06-03",
+        "dateEnd": null,
+        "coordinates": [
+          700,
+          762
+        ],
+        "notes": "Initial location based on place of origin"
+      }
     }
   ],
-  "lastUpdated": "2026-12-17T18:30:53.219Z"
+  "lastUpdated": "2026-12-19T21:49:53.270Z"
 }
