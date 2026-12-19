@@ -108,6 +108,7 @@ export function pickImages({ already = [] } = {}) {
         document.body.append(overlay);
         render();
         search.focus();
+        reload('media').then(render).catch(() => {}); // with those just added in the Grimoire or the OBS controller
     });
 }
 

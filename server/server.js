@@ -60,11 +60,11 @@ initLocationsGitHub(octokit, REPO_OWNER, REPO_NAME);
 initCharactersGitHub(octokit, REPO_OWNER, REPO_NAME);
 initCharacterPathsGitHub(octokit, REPO_OWNER, REPO_NAME);
 initMediaGitHub(octokit, REPO_OWNER, REPO_NAME);
-// the pictures live in the Grimoire (lib/grimoire-images.js): the copy here in step with it, at start and every 10 minutes
+// the pictures live in the Grimoire (lib/grimoire-images.js): the copy here in step with it, at start and every 2 minutes
 const syncMedia = () => require('./routes/media').syncFromGrimoire().catch((err) => console.error('media: not in step with the Grimoire:', err.message));
 syncMedia();
 require('./lib/move-media-addresses').moveMediaAddresses(REPO_OWNER, REPO_NAME).catch((err) => console.error('media: addresses not moved:', err.message));
-setInterval(syncMedia, 10 * 60 * 1000).unref();
+setInterval(syncMedia, 2 * 60 * 1000).unref();
 
 // Middleware
 // Security headers (2026-11-10): the CMS runs no inline scripts (theme.js is a file); its editor adds <style> tags,

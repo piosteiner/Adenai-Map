@@ -1,7 +1,8 @@
 // Media: the image library — Adenai's set in the Grimoire's library (server/lib/grimoire-images.js), copied to public/data/media-library.json. A grid of all images
 // with search and category; dropping files anywhere on the grid (or "Upload") uploads them with a progress bar; the
 // selected image shows its sizes and where it is used, and its title, caption, credits, category and tags can be
-// edited. Deleting asks first — and says if characters, locations or glossary terms still show the image.
+// edited. Pictures added in the Grimoire or the OBS controller come by themselves (server: routes/media.js
+// syncFromGrimoire). Deleting asks first — and says if characters, locations or glossary terms still show the image.
 import { h, toast, confirmDialog, formatDate } from '../dom';
 import { tracker, autosaver } from '../form';
 import { store, reload, canEdit } from '../store';
@@ -13,57 +14,6 @@ const OFTEN = 16; // "Often used": at most this many
 
 // "Tag lists…": the groups of tags to click (server: routes/tag-groups.js, public/data/media-tag-groups.json) — a name,
 // the image categories it is offered for, its tags (comma separated); reordered with ↑ ↓. Saved as a whole.
-// "From the Grimoire…": a picture already in the Grimoire's library (added there, or uploaded by the OBS controller)
-// taken into Adenai's set without uploading it again (server: routes/media.js /grimoire/…). Resolves to the new
-// media entry, or null.
-async function fromGrimoire() {
-    const grid = h('div.grimoire-grid', { role: 'listbox', 'aria-label': 'Pictures in the Grimoire' }, h('p.muted', { text: 'Loading the Grimoire’s pictures…' }));
-    const search = h('input.search', { type: 'search', placeholder: 'Search title, credits, tags…', 'aria-label': 'Search the Grimoire' });
-    const cat = h('select', { 'aria-label': 'Category' }, ...CATEGORIES.map((c) => h('option', { value: c }, c)));
-    const title = h('input', { type: 'text', placeholder: 'Title in Adenai (optional)', 'aria-label': 'Title in Adenai' });
-    const add = h('button.btn.primary', { type: 'button', disabled: true }, 'Add to Adenai');
-    const note = h('p.muted.small', { text: 'Pictures in no campaign yet (added in the Grimoire or uploaded in the OBS controller), and those visible to everyone.' });
-    let images = [];
-    let chosen = null;
-    const fold = (x) => String(x || '').toLowerCase();
-    const draw = () => {
-        const words = fold(search.value).split(/\s+/).filter(Boolean);
-        const shown = images.filter((g) => words.every((w) => fold([g.title, g.caption, g.credits, g.category, ...g.tags].join(' ')).includes(w)));
-        grid.replaceChildren(...shown.map((g) => h('button.grimoire-card', {
-            type: 'button', role: 'option', 'aria-selected': String(chosen?.id === g.id), title: [g.title, g.credits].filter(Boolean).join(' — '), dataset: { id: g.id },
-            on: { click: () => { chosen = g; if (!title.value) title.value = g.title; if (g.category && CATEGORIES.includes(g.category)) cat.value = g.category; add.disabled = false; draw(); } },
-        }, h('img', { src: g.thumbUrl || '', alt: '', loading: 'lazy' }),
-            h('span.grimoire-card-title', { text: g.title || g.caption || 'Untitled' }),
-            h('span.grimoire-card-meta', { text: g.inCampaigns.length ? `open · in ${g.inCampaigns.join(', ')}` : 'in no campaign' }))),
-            shown.length ? '' : h('p.muted', { text: images.length ? 'Nothing matches.' : 'No pictures to take — upload in the Grimoire or the OBS controller first.' }));
-    };
-    search.addEventListener('input', draw);
-    return new Promise((resolve) => {
-        const close = (v) => { overlay.remove(); resolve(v); };
-        add.addEventListener('click', async () => {
-            if (!chosen) return;
-            add.disabled = true;
-            try {
-                const r = await api(`/api/media/grimoire/${encodeURIComponent(chosen.id)}`, { method: 'POST', body: { category: cat.value, title: title.value.trim() } });
-                toast('Added to Adenai');
-                close(r.media);
-            } catch (err) { toast(`Not added: ${err.message}`, 'bad', 7000); add.disabled = false; }
-        });
-        const overlay = h('div.overlay', {}, h('div.dialog.picker', { role: 'dialog', 'aria-modal': 'true', 'aria-label': 'From the Grimoire' },
-            h('div.dialog-head', {}, h('h3', { text: 'From the Grimoire' }), search),
-            note,
-            h('div.grimoire-scroll', {}, grid),
-            h('div.dialog-actions', {},
-                h('label.field.inline', {}, h('span.field-label', { text: 'Category' }), cat), title,
-                h('span', { style: { flex: '1' } }),
-                h('button.btn', { type: 'button', on: { click: () => close(null) } }, 'Cancel'), add)));
-        document.body.append(overlay);
-        api('/api/media/grimoire/available')
-            .then((r) => { images = r.images || []; draw(); search.focus(); })
-            .catch((err) => grid.replaceChildren(h('p.error', { text: `Could not load the Grimoire: ${err.message}` })));
-    });
-}
-
 async function editTagLists() {
     const lists = (store.config.mediaTagGroups || []).map((g) => ({ ...g }));
     const body = h('div.tag-lists');
@@ -215,18 +165,12 @@ export function mediaView(app) {
     const count = h('span.count');
     const fileInput = h('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true, on: { change: () => { const files = [...fileInput.files]; fileInput.value = ''; if (files.length) startUpload(files); } } });
     const uploadBtn = h('button.btn.primary.small', { type: 'button', on: { click: () => fileInput.click() } }, '＋ Upload');
-    const grimoireBtn = h('button.btn.small', { type: 'button', title: 'Take a picture that is already in the Grimoire (added there, or from the OBS controller)',
-        on: { click: async () => {
-            if (!canEdit()) return toast('Log in first', 'warn');
-            const m = await fromGrimoire();
-            if (m) { await reload('media'); app.go(`media/${encodeURIComponent(m.id)}`, { force: true }); }
-        } } }, 'From the Grimoire…');
     const listsBtn = h('button.btn.small', { type: 'button', title: 'The tags to click beside an image’s tags',
         on: { click: async () => { if (!canEdit()) return toast('Log in to change the tag lists', 'warn'); if (await editTagLists()) current?.redrawPicks?.(); } } }, 'Tag lists…');
     const progress = h('div.media-progress', { hidden: true }, h('div.media-progress-bar'), h('span.media-progress-text'));
     const grid = h('div.media-grid', { role: 'listbox', 'aria-label': 'Images' });
     const detail = h('section.detail.media-detail');
-    const listCol = h('div.media-col', {}, h('div.media-toolbar', {}, search, catSelect, tagSelect, uploadBtn, grimoireBtn, listsBtn, fileInput), progress, h('div.media-sub', {}, count, h('span.muted', { text: ' · drop image files here to upload' })), grid);
+    const listCol = h('div.media-col', {}, h('div.media-toolbar', {}, search, catSelect, tagSelect, uploadBtn, listsBtn, fileInput), progress, h('div.media-sub', {}, count, h('span.muted', { text: ' · drop image files here to upload' })), grid);
     const el = h('div.split.media-split', {}, listCol, detail);
 
     // dropping files on the library uploads them
@@ -354,7 +298,7 @@ export function mediaView(app) {
         current = { track, save, flush: () => (auto ? auto.flush() : Promise.resolve(true)), redrawPicks: picks.draw };
         async function remove() {
             const warn = used.length ? ` It is still shown by ${used.map((u) => u.name).join(', ')} — they would show a broken image.` : '';
-            if (!(await confirmDialog(`Delete “${m.title || m.id}” and its files?${warn}`, { ok: 'Delete', danger: true }))) return;
+            if (!(await confirmDialog(`Delete “${m.title || m.id}” and its files? It goes from the Grimoire too, and from the OBS controller if it is used there.${warn}`, { ok: 'Delete', danger: true }))) return;
             try {
                 await api(`/api/media/${encodeURIComponent(m.id)}`, { method: 'DELETE' });
                 await reload('media');
@@ -376,7 +320,20 @@ export function mediaView(app) {
                     used.length ? h('p.side-row', {}, used.map((u) => h('a.chip', { href: u.href }, `${{ character: '👤', location: '📍', term: '📖' }[u.kind]} ${u.name}`))) : h('p.muted', { text: 'Not used by any character, location or glossary term.' }))));
     }
 
+    // pictures added elsewhere (the Grimoire, the OBS controller): fetched when the section opens and when the window
+    // comes back to the front — the grid only, what is being edited stays
+    let refreshedAt = Date.now();
+    async function refresh() {
+        if (Date.now() - refreshedAt < 10000) return;
+        refreshedAt = Date.now();
+        const before = JSON.stringify(store.media);
+        try { await reload('media'); } catch { return; } // the next time, then
+        if (JSON.stringify(store.media) !== before) draw();
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && el.isConnected) refresh(); });
+
     function open(key) {
+        refresh();
         selected = key || null;
         current = null;
         draw();

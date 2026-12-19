@@ -18,6 +18,7 @@ const initGitHub = (octokitInstance, repoOwner, repoName) => {
 };
 
 const MEDIA_LIBRARY_PATH = 'public/data/media-library.json';
+const CATEGORIES = ['characters', 'locations', 'items', 'creatures', 'maps', 'sessions', 'general']; // as the CMS's (cms/views/media.js)
 
 // Read-modify-write media-library.json on GitHub. If another commit landed in
 // between (409 sha mismatch, e.g. several quick deletes), re-read and retry.
@@ -161,6 +162,7 @@ async function optimizeImage(inputPath, outputDir, baseId) {
 router.get('/', async (req, res) => {
   try {
     const { category, type, page = 1, limit = 20, search } = req.query;
+    await inStep(); // pictures just added in the Grimoire or the OBS controller
     
     // Get media library from GitHub
     const { data } = await octokit.rest.repos.getContent({
@@ -257,62 +259,6 @@ router.post('/upload', requireAuth, upload.array('images', 10), async (req, res)
     res.status(error.status === 503 ? 503 : 500).json({ success: false, error: 'Upload failed', details: error.message });
   } finally {
     for (const f of files) await fs.unlink(f.path).catch(() => {}); // no leftover in temp_media_upload
-  }
-});
-
-// ---------- From the Grimoire: a picture already in its library (added there, or uploaded by the OBS controller)
-// taken into Adenai's set, without uploading it again (2026-12-07). GM only, as all of the CMS.
-//   GET  /api/media/grimoire/available    what can be taken: in no campaign yet, or open ones
-//   GET  /api/media/grimoire/file/:file   their files, passed on with Adenai's key (the browser has none)
-//   POST /api/media/grimoire/:id          { category, title?, caption?, tags? } → into Adenai's set and the copy here
-const FILE = /^[A-Za-z0-9_-]+\.(webp|jpe?g|png|gif)$/;
-router.get('/grimoire/available', requireAuth, async (req, res) => {
-  try {
-    const images = (await grimoire.available()).map((g) => {
-      const thumb = g.sizes?.small || g.sizes?.thumbnail || g.sizes?.medium;
-      const large = g.sizes?.large || g.sizes?.original || g.sizes?.medium;
-      return {
-        id: g.id, title: g.title || '', caption: g.caption || '', credits: g.credits || '', open: !!g.open,
-        category: g.category || '', tags: g.tags || [], inCampaigns: g.inCampaigns || [], createdAt: g.createdAt,
-        thumbUrl: thumb?.file ? `/api/media/grimoire/file/${thumb.file}` : null,
-        largeUrl: large?.file ? `/api/media/grimoire/file/${large.file}` : null,
-      };
-    });
-    res.json({ success: true, images });
-  } catch (error) {
-    res.status(error.status === 503 ? 503 : 502).json({ success: false, error: `The Grimoire: ${error.message}` });
-  }
-});
-
-router.get('/grimoire/file/:file', requireAuth, async (req, res) => {
-  try {
-    if (!FILE.test(req.params.file)) return res.status(404).end();
-    const up = await grimoire.file(req.params.file);
-    if (!up.ok) return res.status(up.status === 404 ? 404 : up.status === 401 ? 403 : 502).end();
-    res.set('Content-Type', up.headers.get('content-type') || 'image/webp');
-    res.set('Cache-Control', 'private, max-age=3600');
-    res.send(Buffer.from(await up.arrayBuffer()));
-  } catch (error) {
-    res.status(error.status === 503 ? 503 : 502).end();
-  }
-});
-
-router.post('/grimoire/:id', requireAuth, async (req, res) => {
-  try {
-    const id = String(req.params.id);
-    const { category = 'general', title, caption, tags } = req.body || {};
-    if (!/^[a-z][a-z0-9-]{0,40}$/.test(category)) return res.status(400).json({ success: false, error: 'Unknown category' });
-    if (!/^[\w-]{1,80}$/.test(id)) return res.status(400).json({ success: false, error: 'Unknown picture' });
-    const use = { ref: `${category}-${id}`, category };
-    if (title !== undefined) use.title = String(title).trim();
-    if (caption !== undefined) use.caption = String(caption).trim();
-    if (tags !== undefined) use.tags = normalizeTags(tags);
-    const entry = grimoire.mirrorEntry(await grimoire.update(id, use));
-    await updateMediaLibrary((library) => { library.images[entry.id] = entry; return entry; }, `Add media ${entry.id} from the Grimoire`);
-    res.json({ success: true, media: entry });
-  } catch (error) {
-    const status = error.status === 404 || error.status === 409 || error.status === 503 ? error.status : 502;
-    res.status(status).json({ success: false, error: error.message });
   }
 });
 
@@ -427,19 +373,56 @@ async function grimoireIdOf(id) {
   return m ? (m.grimoireId || id.replace(/^[a-z]+-/, '')) : null;
 }
 
-// The copy here brought in line with Adenai's set in the Grimoire (at start and every 10 minutes): what the owner
-// changed there — credits, the mark, a picture taken out — shows here too. Written only when something differs.
-async function syncFromGrimoire() {
+// The Grimoire's pictures in no campaign yet (added there, or uploaded by the OBS controller) become Adenai's by
+// themselves (2026-12-19) — with their title, caption and tags. Only those: never a picture another campaign has, so
+// one taken out of Adenai's set while another campaign keeps it does not come back.
+async function takeLoosePictures() {
+  let taken = 0;
+  for (const g of (await grimoire.available()).filter((x) => !x.inCampaigns?.length)) {
+    const category = CATEGORIES.includes(g.category) ? g.category : 'general';
+    try {
+      await grimoire.update(g.id, { ref: `${category}-${g.id}`, category, title: g.title || '', caption: g.caption || '', tags: normalizeTags(g.tags || []) });
+      taken += 1;
+    } catch (err) { console.error(`media: ${g.id} not taken from the Grimoire:`, err.message); }
+  }
+  if (taken) console.log(`media: ${taken} new pictures from the Grimoire`);
+}
+
+// The copy here brought in line with Adenai's set in the Grimoire (at start, every 2 minutes and when the CMS asks for
+// its pictures): new pictures, and what the owner changed there — credits, the mark, a picture taken out — show here
+// too. Written only when something differs. What was uploaded or edited here while it ran is newer, and stays.
+async function runSync() {
+  const started = new Date().toISOString();
+  await takeLoosePictures().catch((err) => console.error('media: new pictures of the Grimoire not taken:', err.message));
   const set = await grimoire.list();
   const want = Object.fromEntries(set.filter((g) => g.use?.ref).map((g) => [g.use.ref, grimoire.mirrorEntry(g)]));
   const result = await updateMediaLibrary((library) => {
     let n = 0;
-    for (const [id, m] of Object.entries(want)) if (JSON.stringify(library.images[id]) !== JSON.stringify(m)) { library.images[id] = m; n += 1; }
-    for (const id of Object.keys(library.images)) if (!want[id]) { delete library.images[id]; n += 1; }
+    for (const [id, m] of Object.entries(want)) {
+      const have = library.images[id];
+      if (JSON.stringify(have) === JSON.stringify(m) || (have?.lastModified || '') > (m.lastModified || '')) continue;
+      library.images[id] = m; n += 1;
+    }
+    for (const [id, m] of Object.entries(library.images)) if (!want[id] && (m.uploadDate || '') < started) { delete library.images[id]; n += 1; }
     return n || null;
   }, (n) => `Media library: in step with the Grimoire (${n} pictures)`);
   if (result) console.log(`media: ${result} pictures brought in step with the Grimoire`);
   return result || 0;
+}
+// one at a time; who asks while one runs gets that one
+let syncing = null;
+let syncedAt = 0;
+function syncFromGrimoire() {
+  syncing ||= runSync().finally(() => { syncing = null; syncedAt = Date.now(); });
+  return syncing;
+}
+// before the CMS gets its pictures: in step, unless just done — waiting 4 s at most (the Grimoire slow or away: the
+// copy as it is)
+const FRESH_MS = 10 * 1000;
+async function inStep() {
+  if (Date.now() - syncedAt < FRESH_MS) return;
+  const done = syncFromGrimoire().catch((err) => console.error('media: not in step with the Grimoire:', err.message));
+  await Promise.race([done, new Promise((r) => setTimeout(r, 4000))]);
 }
 
 module.exports = {
