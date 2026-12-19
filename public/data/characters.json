@@ -4674,18 +4674,14 @@
         762
       ],
       "description": "",
-      "images": [
-        "https://grimoire.piogino.ch/api/media/files/8uu9dll0q7vd-small.webp"
-      ],
-      "image": "https://grimoire.piogino.ch/api/media/files/8uu9dll0q7vd-small.webp",
+      "images": [],
+      "image": "",
       "status": "alive",
       "faction": "",
       "relationship": "neutral",
       "firstMet": "",
       "notes": "",
       "movementHistory": [],
-      "createdAt": "2026-12-19T21:53:14.603Z",
-      "updatedAt": "2026-12-19T21:53:14.603Z",
       "currentLocation": {
         "location": "Nivalis",
         "date": "5663-06-03",
@@ -4695,9 +4691,11 @@
           700,
           762
         ],
-        "notes": "Initial location based on place of origin"
-      }
+        "notes": "Location set based on place of origin"
+      },
+      "createdAt": "2026-12-19T21:53:14.603Z",
+      "updatedAt": "2026-12-19T21:54:09.057Z"
     }
   ],
-  "lastUpdated": "2026-12-19T21:53:14.603Z"
+  "lastUpdated": "2026-12-19T21:54:09.057Z"
 }
