@@ -4697,7 +4697,41 @@
       },
       "createdAt": "2026-12-19T21:53:14.603Z",
       "updatedAt": "2026-12-19T21:54:12.522Z"
+    },
+    {
+      "id": "damna",
+      "name": "Damna",
+      "title": "",
+      "placeOfOrigin": "Nivalis",
+      "coordinates": [
+        700,
+        762
+      ],
+      "description": "",
+      "images": [
+        "https://grimoire.piogino.ch/api/media/files/lmvbdmrmaduj-small.webp"
+      ],
+      "image": "https://grimoire.piogino.ch/api/media/files/lmvbdmrmaduj-small.webp",
+      "status": "alive",
+      "faction": "",
+      "relationship": "neutral",
+      "firstMet": "",
+      "notes": "",
+      "movementHistory": [],
+      "createdAt": "2026-12-19T22:02:26.523Z",
+      "updatedAt": "2026-12-19T22:02:26.523Z",
+      "currentLocation": {
+        "location": "Nivalis",
+        "date": "5663-06-03",
+        "dateStart": "5663-06-03",
+        "dateEnd": null,
+        "coordinates": [
+          700,
+          762
+        ],
+        "notes": "Initial location based on place of origin"
+      }
     }
   ],
-  "lastUpdated": "2026-12-19T21:54:12.522Z"
+  "lastUpdated": "2026-12-19T22:02:26.523Z"
 }
