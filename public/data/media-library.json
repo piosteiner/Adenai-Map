@@ -52277,7 +52277,99 @@
       },
       "fileSize": 112346,
       "mimeType": "image/jpeg"
+    },
+    "general-q4d68ccemvgn": {
+      "id": "general-q4d68ccemvgn",
+      "grimoireId": "q4d68ccemvgn",
+      "category": "general",
+      "title": "Pudding Gremlin",
+      "caption": "",
+      "credits": "One-Shot Wonders: Holiday Adventure Pack",
+      "open": false,
+      "tags": [],
+      "uploadDate": "2026-12-19T22:52:17.212Z",
+      "lastModified": "2026-12-19T22:52:59.884Z",
+      "sizes": {
+        "thumbnail": {
+          "filename": "q4d68ccemvgn-thumb.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/q4d68ccemvgn-thumb.webp",
+          "width": 150,
+          "height": 106
+        },
+        "small": {
+          "filename": "q4d68ccemvgn-small.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/q4d68ccemvgn-small.webp",
+          "width": 300,
+          "height": 212
+        },
+        "medium": {
+          "filename": "q4d68ccemvgn-medium.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/q4d68ccemvgn-medium.webp",
+          "width": 600,
+          "height": 424
+        },
+        "large": {
+          "filename": "q4d68ccemvgn-large.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/q4d68ccemvgn-large.webp",
+          "width": 1200,
+          "height": 848
+        },
+        "original": {
+          "filename": "q4d68ccemvgn-original.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/q4d68ccemvgn-original.webp",
+          "width": 1700,
+          "height": 1202
+        }
+      },
+      "fileSize": 118134,
+      "mimeType": "image/jpeg"
+    },
+    "general-ik90iziijxfb": {
+      "id": "general-ik90iziijxfb",
+      "grimoireId": "ik90iziijxfb",
+      "category": "general",
+      "title": "Great Fir Drake",
+      "caption": "",
+      "credits": "One-Shot Wonders: Holiday Adventure Pack",
+      "open": false,
+      "tags": [],
+      "uploadDate": "2026-12-19T22:52:08.405Z",
+      "lastModified": "2026-12-19T22:52:59.915Z",
+      "sizes": {
+        "thumbnail": {
+          "filename": "ik90iziijxfb-thumb.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/ik90iziijxfb-thumb.webp",
+          "width": 150,
+          "height": 106
+        },
+        "small": {
+          "filename": "ik90iziijxfb-small.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/ik90iziijxfb-small.webp",
+          "width": 300,
+          "height": 212
+        },
+        "medium": {
+          "filename": "ik90iziijxfb-medium.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/ik90iziijxfb-medium.webp",
+          "width": 600,
+          "height": 424
+        },
+        "large": {
+          "filename": "ik90iziijxfb-large.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/ik90iziijxfb-large.webp",
+          "width": 1200,
+          "height": 848
+        },
+        "original": {
+          "filename": "ik90iziijxfb-original.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/ik90iziijxfb-original.webp",
+          "width": 1700,
+          "height": 1202
+        }
+      },
+      "fileSize": 112319,
+      "mimeType": "image/jpeg"
     }
   },
-  "lastUpdated": "2026-12-19T22:28:59.981Z"
+  "lastUpdated": "2026-12-19T22:53:00.022Z"
 }
