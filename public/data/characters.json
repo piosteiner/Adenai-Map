@@ -4674,8 +4674,10 @@
         762
       ],
       "description": "",
-      "images": [],
-      "image": "",
+      "images": [
+        "https://grimoire.piogino.ch/api/media/files/hx8d5b1rnl00-small.webp"
+      ],
+      "image": "https://grimoire.piogino.ch/api/media/files/hx8d5b1rnl00-small.webp",
       "status": "alive",
       "faction": "",
       "relationship": "neutral",
@@ -4694,8 +4696,8 @@
         "notes": "Location set based on place of origin"
       },
       "createdAt": "2026-12-19T21:53:14.603Z",
-      "updatedAt": "2026-12-19T21:54:09.057Z"
+      "updatedAt": "2026-12-19T21:54:12.522Z"
     }
   ],
-  "lastUpdated": "2026-12-19T21:54:09.057Z"
+  "lastUpdated": "2026-12-19T21:54:12.522Z"
 }
