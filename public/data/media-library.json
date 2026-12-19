@@ -52139,7 +52139,53 @@
       },
       "fileSize": 156192,
       "mimeType": "image/jpeg"
+    },
+    "general-lmvbdmrmaduj": {
+      "id": "general-lmvbdmrmaduj",
+      "grimoireId": "lmvbdmrmaduj",
+      "category": "general",
+      "title": "Damna",
+      "caption": "",
+      "credits": "https://ch.pinterest.com/pin/147352219039926810/",
+      "open": false,
+      "tags": [],
+      "uploadDate": "2026-12-19T21:59:05.320Z",
+      "lastModified": "2026-12-19T21:59:23.651Z",
+      "sizes": {
+        "thumbnail": {
+          "filename": "lmvbdmrmaduj-thumb.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/lmvbdmrmaduj-thumb.webp",
+          "width": 89,
+          "height": 150
+        },
+        "small": {
+          "filename": "lmvbdmrmaduj-small.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/lmvbdmrmaduj-small.webp",
+          "width": 177,
+          "height": 300
+        },
+        "medium": {
+          "filename": "lmvbdmrmaduj-medium.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/lmvbdmrmaduj-medium.webp",
+          "width": 354,
+          "height": 600
+        },
+        "large": {
+          "filename": "lmvbdmrmaduj-large.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/lmvbdmrmaduj-large.webp",
+          "width": 498,
+          "height": 843
+        },
+        "original": {
+          "filename": "lmvbdmrmaduj-large.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/lmvbdmrmaduj-large.webp",
+          "width": 498,
+          "height": 843
+        }
+      },
+      "fileSize": 500906,
+      "mimeType": "image/png"
     }
   },
-  "lastUpdated": "2026-12-19T21:54:26.588Z"
+  "lastUpdated": "2026-12-19T21:59:23.805Z"
 }
