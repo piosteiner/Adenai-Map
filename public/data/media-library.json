@@ -52231,7 +52231,53 @@
       },
       "fileSize": 130818,
       "mimeType": "image/jpeg"
+    },
+    "general-dxar4wv8gp00": {
+      "id": "general-dxar4wv8gp00",
+      "grimoireId": "dxar4wv8gp00",
+      "category": "general",
+      "title": "",
+      "caption": "",
+      "credits": "https://ch.pinterest.com/pin/1030761433444271812/ — Source: https://i.pinimg.com/736x/60/88/14/608814132ab474541713c111b5e6870f.jpg",
+      "open": false,
+      "tags": [],
+      "uploadDate": "2026-12-19T22:06:19.253Z",
+      "lastModified": "2026-12-19T22:06:46.202Z",
+      "sizes": {
+        "thumbnail": {
+          "filename": "dxar4wv8gp00-thumb.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/dxar4wv8gp00-thumb.webp",
+          "width": 84,
+          "height": 150
+        },
+        "small": {
+          "filename": "dxar4wv8gp00-small.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/dxar4wv8gp00-small.webp",
+          "width": 169,
+          "height": 300
+        },
+        "medium": {
+          "filename": "dxar4wv8gp00-medium.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/dxar4wv8gp00-medium.webp",
+          "width": 337,
+          "height": 600
+        },
+        "large": {
+          "filename": "dxar4wv8gp00-large.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/dxar4wv8gp00-large.webp",
+          "width": 675,
+          "height": 1200
+        },
+        "original": {
+          "filename": "dxar4wv8gp00-original.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/dxar4wv8gp00-original.webp",
+          "width": 690,
+          "height": 1227
+        }
+      },
+      "fileSize": 112346,
+      "mimeType": "image/jpeg"
     }
   },
-  "lastUpdated": "2026-12-19T22:02:18.846Z"
+  "lastUpdated": "2026-12-19T22:06:46.328Z"
 }
