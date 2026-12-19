@@ -2,6 +2,32 @@
   "version": "1.0",
   "reviews": [
     {
+      "commitSha": "6fd93a65072a4e74e09063fa5d3b6a9c5ac5ff38",
+      "action": "update",
+      "type": "character",
+      "itemName": "Damna",
+      "user": "gm",
+      "timestamp": "2026-12-19T22:02:55.680Z",
+      "status": "approved",
+      "reviewedBy": "gm",
+      "reviewedAt": "2026-12-19T22:02:55.680Z",
+      "reviewNotes": "Auto-approved (GM/Admin)",
+      "commitMessage": "Update character: damna (by gm) - updated place of origin"
+    },
+    {
+      "commitSha": "836fcd18cd4baf7fd18bc9fefe292271be7f2695",
+      "action": "create",
+      "type": "character",
+      "itemName": "Jorek",
+      "user": "gm",
+      "timestamp": "2026-12-19T22:02:41.104Z",
+      "status": "approved",
+      "reviewedBy": "gm",
+      "reviewedAt": "2026-12-19T22:02:41.104Z",
+      "reviewNotes": "Auto-approved (GM/Admin)",
+      "commitMessage": "Create character: Jorek (by gm) - Initial character creation"
+    },
+    {
       "commitSha": "421a87e090aef22387db0e07ec8d7c25ca8d350a",
       "action": "update",
       "type": "character",
@@ -119,5 +145,5 @@
       "commitMessage": "Create location: test (by Nici) - Initial location creation"
     }
   ],
-  "lastUpdated": "2026-12-19T21:54:13.968Z"
+  "lastUpdated": "2026-12-19T22:02:55.680Z"
 }

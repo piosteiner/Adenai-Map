@@ -52185,7 +52185,53 @@
       },
       "fileSize": 500906,
       "mimeType": "image/png"
+    },
+    "general-ow8ultk1coz0": {
+      "id": "general-ow8ultk1coz0",
+      "grimoireId": "ow8ultk1coz0",
+      "category": "general",
+      "title": "Jorek",
+      "caption": "",
+      "credits": "https://ch.pinterest.com/pin/478859372898961413/ — Source: https://i.pinimg.com/736x/8e/dd/8f/8edd8fd57832435360c3e19938567286.jpg",
+      "open": false,
+      "tags": [],
+      "uploadDate": "2026-12-19T22:01:49.344Z",
+      "lastModified": "2026-12-19T22:02:18.656Z",
+      "sizes": {
+        "thumbnail": {
+          "filename": "ow8ultk1coz0-thumb.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/ow8ultk1coz0-thumb.webp",
+          "width": 113,
+          "height": 150
+        },
+        "small": {
+          "filename": "ow8ultk1coz0-small.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/ow8ultk1coz0-small.webp",
+          "width": 226,
+          "height": 300
+        },
+        "medium": {
+          "filename": "ow8ultk1coz0-medium.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/ow8ultk1coz0-medium.webp",
+          "width": 452,
+          "height": 600
+        },
+        "large": {
+          "filename": "ow8ultk1coz0-large.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/ow8ultk1coz0-large.webp",
+          "width": 736,
+          "height": 977
+        },
+        "original": {
+          "filename": "ow8ultk1coz0-large.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/ow8ultk1coz0-large.webp",
+          "width": 736,
+          "height": 977
+        }
+      },
+      "fileSize": 130818,
+      "mimeType": "image/jpeg"
     }
   },
-  "lastUpdated": "2026-12-19T21:59:23.805Z"
+  "lastUpdated": "2026-12-19T22:02:18.846Z"
 }
