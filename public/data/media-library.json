@@ -37243,7 +37243,7 @@
       "id": "creatures-9w21oxehzjy4",
       "grimoireId": "9w21oxehzjy4",
       "category": "creatures",
-      "title": "Ithuârath",
+      "title": "Ithu’rath",
       "caption": "",
       "credits": "Flee, Mortals!, pg. 202",
       "open": false,
@@ -37252,7 +37252,7 @@
         "void"
       ],
       "uploadDate": "2026-11-08T00:49:06.448Z",
-      "lastModified": "2026-11-20T15:53:55.473Z",
+      "lastModified": "2026-12-19T22:07:06.927Z",
       "sizes": {
         "small": {
           "filename": "9w21oxehzjy4-small.webp",
@@ -48836,7 +48836,7 @@
       "id": "general-htj7rojuezjf",
       "grimoireId": "htj7rojuezjf",
       "category": "general",
-      "title": "Jâba Fofi Spider",
+      "title": "J’ba Fofi Spider",
       "caption": "",
       "credits": "-missing-",
       "open": false,
@@ -48844,7 +48844,7 @@
         "obs"
       ],
       "uploadDate": "2026-02-19T15:16:13.152Z",
-      "lastModified": "2026-12-19T21:48:50.873Z",
+      "lastModified": "2026-12-19T22:07:06.928Z",
       "sizes": {
         "thumbnail": {
           "filename": "htj7rojuezjf-thumb.webp",
@@ -52279,5 +52279,5 @@
       "mimeType": "image/jpeg"
     }
   },
-  "lastUpdated": "2026-12-19T22:06:46.328Z"
+  "lastUpdated": "2026-12-19T22:08:46.313Z"
 }
