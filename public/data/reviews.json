@@ -2,6 +2,19 @@
   "version": "1.0",
   "reviews": [
     {
+      "commitSha": "01de22e249c5ec097bbf637697dabf898d22e746",
+      "action": "update",
+      "type": "character",
+      "itemName": "Angela",
+      "user": "gm",
+      "timestamp": "2026-12-20T10:49:10.795Z",
+      "status": "approved",
+      "reviewedBy": "gm",
+      "reviewedAt": "2026-12-20T10:49:10.795Z",
+      "reviewNotes": "Auto-approved (GM/Admin)",
+      "commitMessage": "Update character: angela (by gm) - added image"
+    },
+    {
       "commitSha": "6fd93a65072a4e74e09063fa5d3b6a9c5ac5ff38",
       "action": "update",
       "type": "character",
@@ -145,5 +158,5 @@
       "commitMessage": "Create location: test (by Nici) - Initial location creation"
     }
   ],
-  "lastUpdated": "2026-12-19T22:02:55.680Z"
+  "lastUpdated": "2026-12-20T10:49:10.796Z"
 }
