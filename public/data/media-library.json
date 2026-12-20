@@ -11113,49 +11113,6 @@
       "fileSize": 33882,
       "mimeType": "image/jpeg"
     },
-    "characters-k2sb1405753x": {
-      "id": "characters-k2sb1405753x",
-      "grimoireId": "k2sb1405753x",
-      "category": "characters",
-      "title": "922ce947184ab6837e48daba51346d44",
-      "caption": "",
-      "credits": "https://ch.pinterest.com/pin/670825307042516788/",
-      "open": false,
-      "tags": [
-        "tiefling",
-        "female"
-      ],
-      "uploadDate": "2026-10-18T14:03:55.790Z",
-      "lastModified": "2026-11-20T15:53:48.435Z",
-      "sizes": {
-        "small": {
-          "filename": "k2sb1405753x-small.webp",
-          "url": "https://grimoire.piogino.ch/api/media/files/k2sb1405753x-small.webp",
-          "width": 233,
-          "height": 300
-        },
-        "medium": {
-          "filename": "k2sb1405753x-medium.webp",
-          "url": "https://grimoire.piogino.ch/api/media/files/k2sb1405753x-medium.webp",
-          "width": 467,
-          "height": 600
-        },
-        "large": {
-          "filename": "k2sb1405753x-large.webp",
-          "url": "https://grimoire.piogino.ch/api/media/files/k2sb1405753x-large.webp",
-          "width": 875,
-          "height": 1125
-        },
-        "original": {
-          "filename": "k2sb1405753x-large.webp",
-          "url": "https://grimoire.piogino.ch/api/media/files/k2sb1405753x-large.webp",
-          "width": 875,
-          "height": 1125
-        }
-      },
-      "fileSize": 130914,
-      "mimeType": "image/jpeg"
-    },
     "characters-rfv7wa55v05j": {
       "id": "characters-rfv7wa55v05j",
       "grimoireId": "rfv7wa55v05j",
@@ -14168,49 +14125,6 @@
         }
       },
       "fileSize": 110296,
-      "mimeType": "image/jpeg"
-    },
-    "characters-xzn42a46o6ac": {
-      "id": "characters-xzn42a46o6ac",
-      "grimoireId": "xzn42a46o6ac",
-      "category": "characters",
-      "title": "15885cbe4139ebe35444167ea3f071cc",
-      "caption": "",
-      "credits": "https://ch.pinterest.com/pin/877709414869612143/",
-      "open": false,
-      "tags": [
-        "female",
-        "tiefling"
-      ],
-      "uploadDate": "2026-10-18T14:20:43.672Z",
-      "lastModified": "2026-11-20T15:53:49.234Z",
-      "sizes": {
-        "small": {
-          "filename": "xzn42a46o6ac-small.webp",
-          "url": "https://grimoire.piogino.ch/api/media/files/xzn42a46o6ac-small.webp",
-          "width": 236,
-          "height": 300
-        },
-        "medium": {
-          "filename": "xzn42a46o6ac-medium.webp",
-          "url": "https://grimoire.piogino.ch/api/media/files/xzn42a46o6ac-medium.webp",
-          "width": 473,
-          "height": 600
-        },
-        "large": {
-          "filename": "xzn42a46o6ac-large.webp",
-          "url": "https://grimoire.piogino.ch/api/media/files/xzn42a46o6ac-large.webp",
-          "width": 647,
-          "height": 821
-        },
-        "original": {
-          "filename": "xzn42a46o6ac-large.webp",
-          "url": "https://grimoire.piogino.ch/api/media/files/xzn42a46o6ac-large.webp",
-          "width": 647,
-          "height": 821
-        }
-      },
-      "fileSize": 76534,
       "mimeType": "image/jpeg"
     },
     "characters-mbd529sqsule": {
@@ -33596,49 +33510,6 @@
       "fileSize": 109543,
       "mimeType": "image/jpeg"
     },
-    "characters-7pmsrqk6tofe": {
-      "id": "characters-7pmsrqk6tofe",
-      "grimoireId": "7pmsrqk6tofe",
-      "category": "characters",
-      "title": "af862e8c91d03eca3559fa199c223436",
-      "caption": "",
-      "credits": "https://ch.pinterest.com/pin/513903007473747150/",
-      "open": false,
-      "tags": [
-        "tiefling",
-        "female"
-      ],
-      "uploadDate": "2026-10-24T20:30:39.906Z",
-      "lastModified": "2026-11-20T15:53:54.508Z",
-      "sizes": {
-        "small": {
-          "filename": "7pmsrqk6tofe-small.webp",
-          "url": "https://grimoire.piogino.ch/api/media/files/7pmsrqk6tofe-small.webp",
-          "width": 232,
-          "height": 300
-        },
-        "medium": {
-          "filename": "7pmsrqk6tofe-medium.webp",
-          "url": "https://grimoire.piogino.ch/api/media/files/7pmsrqk6tofe-medium.webp",
-          "width": 400,
-          "height": 518
-        },
-        "large": {
-          "filename": "7pmsrqk6tofe-large.webp",
-          "url": "https://grimoire.piogino.ch/api/media/files/7pmsrqk6tofe-large.webp",
-          "width": 400,
-          "height": 518
-        },
-        "original": {
-          "filename": "7pmsrqk6tofe-large.webp",
-          "url": "https://grimoire.piogino.ch/api/media/files/7pmsrqk6tofe-large.webp",
-          "width": 400,
-          "height": 518
-        }
-      },
-      "fileSize": 38515,
-      "mimeType": "image/jpeg"
-    },
     "characters-q1ctypbhzuvo": {
       "id": "characters-q1ctypbhzuvo",
       "grimoireId": "q1ctypbhzuvo",
@@ -52369,7 +52240,53 @@
       },
       "fileSize": 112319,
       "mimeType": "image/jpeg"
+    },
+    "general-dvb6wmoxz9vy": {
+      "id": "general-dvb6wmoxz9vy",
+      "grimoireId": "dvb6wmoxz9vy",
+      "category": "general",
+      "title": "gift mimic",
+      "caption": "",
+      "credits": "https://ch.pinterest.com/pin/237494580359306434/",
+      "open": false,
+      "tags": [],
+      "uploadDate": "2026-12-20T00:07:11.473Z",
+      "lastModified": "2026-12-20T00:08:47.399Z",
+      "sizes": {
+        "thumbnail": {
+          "filename": "dvb6wmoxz9vy-thumb.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/dvb6wmoxz9vy-thumb.webp",
+          "width": 150,
+          "height": 150
+        },
+        "small": {
+          "filename": "dvb6wmoxz9vy-small.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/dvb6wmoxz9vy-small.webp",
+          "width": 300,
+          "height": 300
+        },
+        "medium": {
+          "filename": "dvb6wmoxz9vy-medium.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/dvb6wmoxz9vy-medium.webp",
+          "width": 600,
+          "height": 600
+        },
+        "large": {
+          "filename": "dvb6wmoxz9vy-large.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/dvb6wmoxz9vy-large.webp",
+          "width": 1000,
+          "height": 1000
+        },
+        "original": {
+          "filename": "dvb6wmoxz9vy-large.webp",
+          "url": "https://grimoire.piogino.ch/api/media/files/dvb6wmoxz9vy-large.webp",
+          "width": 1000,
+          "height": 1000
+        }
+      },
+      "fileSize": 61162,
+      "mimeType": "image/jpeg"
     }
   },
-  "lastUpdated": "2026-12-19T22:53:00.022Z"
+  "lastUpdated": "2026-12-20T00:09:55.469Z"
 }
