@@ -3431,16 +3431,16 @@
         1008
       ],
       "description": "Auch Angie. Berät die [[VsuzH]] in [[Valaris]] in Teufelsrecht, etwa zu [[Tasbor]]s Vertrag mit [[Rhodesia]], und gab ihnen ein Buch über Bindungsrituale.",
-      "images": [],
-      "image": "",
+      "images": [
+        "https://grimoire.piogino.ch/api/media/files/xzjebafpybkj-small.webp"
+      ],
+      "image": "https://grimoire.piogino.ch/api/media/files/xzjebafpybkj-small.webp",
       "status": "alive",
       "faction": "",
       "relationship": "friendly",
       "firstMet": "",
       "notes": "",
       "movementHistory": [],
-      "createdAt": "2026-10-18T04:42:35.197Z",
-      "updatedAt": "2026-10-18T04:42:35.197Z",
       "currentLocation": {
         "location": "Valaris",
         "date": "5663-06-03",
@@ -3450,8 +3450,10 @@
           1700,
           1008
         ],
-        "notes": "Initial location based on place of origin"
-      }
+        "notes": "Location set based on place of origin"
+      },
+      "createdAt": "2026-10-18T04:42:35.197Z",
+      "updatedAt": "2026-12-20T10:49:09.272Z"
     },
     {
       "id": "rhodesia",
@@ -4767,5 +4769,5 @@
       }
     }
   ],
-  "lastUpdated": "2026-12-19T22:02:54.027Z"
+  "lastUpdated": "2026-12-20T10:49:09.272Z"
 }
